@@ -34,11 +34,3 @@ According to the platform requirements (e.g., Satori):
 *(Note: Replace the example instructions above with the actual implementation of your square root algorithm).*
 
 ---
-
-## 🛠️ Usage
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/your-repo-name.git
-   ```
-2. Upload the relevant `.txt` solution file directly to the evaluation platform (e.g., Satori).
