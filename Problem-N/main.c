@@ -1,7 +1,7 @@
 #include <stdio.h>
 int a, b, z;
 
-int nwd() {
+int gcd() {
     if (a == 0) {
         return b;
     }
@@ -35,7 +35,7 @@ int main() {
     scanf("%d", &z);
     while (z--) {
         scanf("%d %d", &a, &b);
-        printf("%d\n", nwd());
+        printf("%d\n", gcd());
     }
     return 0;
 }
