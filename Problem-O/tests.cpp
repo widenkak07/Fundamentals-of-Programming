@@ -1,9 +1,9 @@
 #include <cassert>
 
-int gcd(int a, int b, int &x, int &y);
+long long gcd(long long a, long long b, long long &x, long long &y);
 
 void test_gcd() {
-    int x, y;
+    long long x, y;
     assert(gcd(7, 7, x, y) == 7);
     assert(7 * x + 7 * y == 7);
     assert(gcd(48, 18, x, y) == 6);
