@@ -38,11 +38,9 @@ int main() {
             std::cout << "NO\n";
         }
     }
+    return 0;
 }
 
-return
-0;
-}
 
 bool canEnter(int row, int col, bool ropeUsed) {
     if (row > rows || col > cols || row < 1 || col < 1) {
