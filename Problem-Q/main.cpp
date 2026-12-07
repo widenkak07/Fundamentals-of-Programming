@@ -1,4 +1,3 @@
-#include <format>
 #include <iostream>
 //0 zwykle
 //1 wzgórze
@@ -7,17 +6,42 @@ int board[42][42];
 bool visited[42][42];
 int pathRow[1600];
 int pathCol[1600];
-int rows, cols, endRow, endCol, length;
+int rows, cols, endRow, endCol, length, z, startRow, startCol;
 int moveRow[4] = {-1, 1, 0, 0};
 int moveCol[4] = {0, 0, -1, 1};
 
 bool canEnter(int row, int col, bool ropeUsed);
 
-bool findPath(int row, int col, int dir, bool ropeUsed)
+bool findPath(int row, int col, int dir, bool ropeUsed);
 
 int main() {
-    std::cout << "Hello, World!" << std::endl;
-    return 0;
+    std::cin >> z;
+    while (z--) {
+        std::cin >> rows >> cols >> startRow >> startCol >> endRow >> endCol;
+        length = 0;
+        for (int row = 1; row <= rows; row++) {
+            for (int col = 1; col <= cols; col++) {
+                std::cin >> board[row][col];
+                visited[row][col] = false;
+            }
+        }
+        if (findPath(startRow, startCol, -1, false)) {
+            std::cout << "YES " << length << "\n";
+            for (int i = 0; i < length; i++) {
+                if (i > 0) {
+                    std::cout << ", ";
+                }
+                std::cout << pathRow[i] << " " << pathCol[i];
+            }
+            std::cout << "\n";
+        } else {
+            std::cout << "NO\n";
+        }
+    }
+}
+
+return
+0;
 }
 
 bool canEnter(int row, int col, bool ropeUsed) {
