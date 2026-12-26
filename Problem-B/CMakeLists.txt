@@ -3,6 +3,5 @@ project(Problem_B C)
 
 set(CMAKE_C_STANDARD 23)
 
-add_executable(Problem_B Tests.c
-        ODP.c
-        Main.c)
+add_executable(Problem_B main.c
+        Tests.c)

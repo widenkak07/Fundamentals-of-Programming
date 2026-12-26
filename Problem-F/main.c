@@ -49,7 +49,7 @@ static int compare_group_indices(const void *a, const void *b) {
                           group_size[y], keys[order[group_start[y]]]);
 }
 
-int main(void) {
+int main() {
     int z;
     scanf("%d", &z);
     while (z--) {

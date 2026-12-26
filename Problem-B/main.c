@@ -3,7 +3,7 @@
 int spf[N];
 int count[N+1];
 int tests();
-void sito() {
+void erastotenes() {
     for (int i = 2; i <= N; i++) {
         if (spf[i - 1] == 0) {
             for (int j = i; j <= N; j += i) {
@@ -28,7 +28,7 @@ int count_primes(int a, int b) {
     return count[b] - count[a - 1];
 }
 int main() {
-    sito();
+    erastotenes();
 
     int z, a, b;
     get_spf(a);

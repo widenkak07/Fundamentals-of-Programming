@@ -17,6 +17,6 @@ void run_tests() {
 
 int tests() {
     run_tests();
-    printf("Wszystkie testy się zgadzają.\n");
+    printf("All tests passed!.\n");
     return 0;
 }
