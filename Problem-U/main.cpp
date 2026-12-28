@@ -12,11 +12,9 @@ public:
     void print();
 
 public:
-    point(int x, int y) : x(x), y(y) {
-    }
+    point();
 
-    point() : x(0), y(0) {
-    }
+    point(int x, int y);
 };
 
 class stack {
@@ -24,18 +22,15 @@ class stack {
     int size, elements;
 
 public:
-    stack() : tab(new long long[15]), size(15), elements(0) {
-    };
+    stack();
 
-    stack(int n) : tab(new long long[n]), size(n), elements(0) {
-    };
+    stack(int n);
+
     bool empty(), full();
     void clear(), push(const long long &x), resize(int n);
     long long top(), pop();
 
-    ~stack() {
-        delete[] tab;
-    }
+    ~stack();
 };
 
 class queue {
@@ -43,11 +38,10 @@ class queue {
     int size, elements, first;
 
 public:
-    queue() : tab(new point[15]), size(15), elements(0), first(0) {
-    };
+    queue();
 
-    queue(int n) : tab(new point[n]), size(n), elements(0), first(0) {
-    };
+    queue(int n);
+
     bool empty(), full();
     void clear(), enqueue(const point &x), resize(int n);
     point front(), dequeue();
@@ -56,6 +50,12 @@ public:
         delete[] tab;
     }
 };
+
+point::point() : x(0), y(0) {
+}
+
+point::point(int x, int y) : x(x), y(y) {
+}
 
 int point::getX() {
     return x;
@@ -69,6 +69,15 @@ void point::print() {
     std::cout << x << " " << y << std::endl;
 }
 
+stack::stack() : tab(new long long[15]), size(15), elements(0) {
+}
+
+stack::stack(int n) : tab(new long long[n]), size(n), elements(0) {
+}
+
+stack::~stack() {
+    delete[] tab;
+}
 
 bool stack::empty() {
     if (elements == 0) return true;
@@ -110,6 +119,16 @@ long long stack::pop() {
     return tab[elements];
 }
 
+queue::queue() : tab(new point[15]), size(15), elements(0), first(0) {
+}
+
+queue::queue(int n) : tab(new point[n]), size(n), elements(0), first(0) {
+}
+
+queue::~queue() {
+    delete[] tab;
+}
+
 bool queue::empty() {
     if (elements == 0) return true;
     return false;
@@ -133,11 +152,11 @@ void queue::enqueue(const point &x) {
 void queue::resize(int n) {
     if (n <= size) return;
     point *tabBuffor = new point[n];
-    for (int i = 0; i<elements; i++) {
-        tabBuffor[i] = tab[(first+i)%size];
+    for (int i = 0; i < elements; i++) {
+        tabBuffor[i] = tab[(first + i) % size];
     }
-    size=n;
-    first=0;
+    size = n;
+    first = 0;
     delete[] tab;
     tab = tabBuffor;
 }
