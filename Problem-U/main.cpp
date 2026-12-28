@@ -46,9 +46,7 @@ public:
     void clear(), enqueue(const point &x), resize(int n);
     point front(), dequeue();
 
-    ~queue() {
-        delete[] tab;
-    }
+    ~queue();
 };
 
 point::point() : x(0), y(0) {
