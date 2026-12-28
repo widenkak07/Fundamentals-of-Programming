@@ -1,6 +1,8 @@
 #Others
 tests
 ODP.c
+.idea/
+cmake-build-*/
 *.png
 # Prerequisites
 *.d
