@@ -4,6 +4,7 @@ ODP.c
 .idea/
 cmake-build-*/
 *.png
+nauka/
 # Prerequisites
 *.d
 
