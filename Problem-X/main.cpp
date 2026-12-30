@@ -11,6 +11,32 @@ public:
     }
 };
 
+class list {
+    person head;
+int elements;
+public:
+    list(): head(" ", 0,0) {}
+    ~list() {
+        while (head.next != nullptr) {
+            person *old = head.next;
+            head.next = old->next;
+            delete old;
+        }
+    }
+    void print();
+};
+
+void list::print() {
+    if (elements==0) {
+        std::cout<<"EMPTY\n";
+    }else {
+        person *p = head.next;
+        while (p!= nullptr) {
+            std::cout<<p->name<<" "<<p->age<<" "<<p->id<<"\n";
+            p=p->next;
+        }
+    }
+}
 
 int main() {
   return 0;
