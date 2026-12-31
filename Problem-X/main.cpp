@@ -33,7 +33,10 @@ public:
     void NEW(std::string name, int age, int id);
 
     void INSERT(std::string name, int age, int number, int id);
+
     void BUYING();
+
+    void RESIGNATION();
 };
 
 void list::PRINT() {
@@ -65,7 +68,7 @@ void list::NEW(std::string name, int age, int id) {
 }
 
 void list::INSERT(std::string name, int age, int number, int id) {
-    if (number > elements + 1||number<1) {
+    if (number > elements + 1 || number < 1) {
         std::cout << "ERROR\n";
     } else {
         person *node = new person(name, age, id);
@@ -74,8 +77,8 @@ void list::INSERT(std::string name, int age, int number, int id) {
             p = p->next;
         }
 
-        node->next=p->next;
-        p->next=node;
+        node->next = p->next;
+        p->next = node;
         elements++;
     }
 }
@@ -83,34 +86,58 @@ void list::INSERT(std::string name, int age, int number, int id) {
 void list::BUYING() {
     if (head.next == nullptr) {
         std::cout << "ERROR\n";
-    }else {
+    } else {
         person *p = head.next;
         head.next = p->next;
         delete p;
         elements--;
     }
 }
+
+void list::RESIGNATION() {
+    if (head.next == nullptr) {
+        std::cout << "ERROR\n";
+    } else {
+        if (elements == 1) {
+            person *buffor = head.next;
+            head.next = nullptr;
+            delete buffor;
+        } else {
+            person *p = head.next;
+            while ((p->next)->next != nullptr) {
+                p = p->next;
+            }
+            person *buffor = p->next;
+            p->next = nullptr;
+
+            delete (buffor);
+        }
+        elements--;
+    }
+}
+
 int main() {
     int z, age, id, number;
     std::string command, name;
     std::cin >> z;
     while (z--) {
         list lista;
-
+        elements = 0;
 
         std::cin >> command;
         if (command == "NEW") {
             std::cin >> name >> age >> id;
             lista.NEW(name, age, id);
-
         }
         if (command == "INSERT") {
             std::cin >> name >> age >> number >> id;
             lista.INSERT(name, age, number, id);
         }
         if (command == "BUYING") {
+            lista.BUYING();
         }
         if (command == "RESIGNATION") {
+            lista.RESIGNATION();
         }
         if (command == "DELETE") {
         }
