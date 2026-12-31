@@ -33,6 +33,7 @@ public:
     void NEW(std::string name, int age, int id);
 
     void INSERT(std::string name, int age, int number, int id);
+    void BUYING();
 };
 
 void list::PRINT() {
@@ -79,6 +80,16 @@ void list::INSERT(std::string name, int age, int number, int id) {
     }
 }
 
+void list::BUYING() {
+    if (head.next == nullptr) {
+        std::cout << "ERROR\n";
+    }else {
+        person *p = head.next;
+        head.next = p->next;
+        delete p;
+        elements--;
+    }
+}
 int main() {
     int z, age, id, number;
     std::string command, name;
