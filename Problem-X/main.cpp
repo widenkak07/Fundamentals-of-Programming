@@ -40,6 +40,7 @@ public:
 
     void DELETE(std::string name, int age);
     void REVERSE();
+    void CHANGE(int age);
 };
 
 void list::PRINT() {
@@ -157,6 +158,28 @@ void list::REVERSE() {
     }
     head.next = reversed;
 }
+
+void list::CHANGE(int age) {
+    if (age < w) {
+        person *last = &head;
+        person *p = &head;
+        while (p->next != nullptr) {
+            person *current = p->next;
+            if (current->age < age) {
+                p = current;
+            } else if (p == last) {
+                p = current;
+                last = current;
+            } else {
+                p->next = current->next;
+                current->next = last->next;
+                last->next = current;
+                last = current;
+            }
+        }
+    }
+    w = age;
+}
 int main() {
     int z, age, id, number;
     std::string command, name;
@@ -189,6 +212,8 @@ int main() {
             lista.REVERSE();
         }
         if (command == "CHANGE") {
+            std::cin>>age;
+            lista.CHANGE(age);
         }
         if (command == "LACK") {
         }
