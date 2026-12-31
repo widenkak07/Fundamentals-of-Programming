@@ -41,6 +41,8 @@ public:
     void DELETE(std::string name, int age);
     void REVERSE();
     void CHANGE(int age);
+    void LACK(int id);
+    void CLEAN();
 };
 
 void list::PRINT() {
@@ -180,6 +182,23 @@ void list::CHANGE(int age) {
     }
     w = age;
 }
+
+void list::LACK(int id) {
+    person *p = &head;
+    while (p->next != nullptr) {
+        if (p->next->id == id) {
+            person *buffor = p->next;
+            p->next = buffor->next;
+            delete buffor;
+            elements--;
+        } else {
+            p = p->next;
+        }
+    }
+}
+void list::CLEAN() {
+    delete lista;
+}
 int main() {
     int z, age, id, number;
     std::string command, name;
@@ -216,8 +235,11 @@ int main() {
             lista.CHANGE(age);
         }
         if (command == "LACK") {
+            std::cin>>id;
+            lista.LACK(int id);
         }
         if (command == "CLEAN") {
+            delete lista::CLEAN();
         }
     }
     return 0;
