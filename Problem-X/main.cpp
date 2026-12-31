@@ -2,6 +2,7 @@
 #include <string>
 int w, elements;
 bool isDeleted;
+
 class person {
     friend class list;
     std::string name;
@@ -35,9 +36,13 @@ public:
     void RESIGNATION();
 
     void DELETE(std::string name, int age);
+
     void REVERSE();
+
     void CHANGE(int age);
+
     void LACK(int id);
+
     void CLEAN();
 };
 
@@ -119,24 +124,24 @@ void list::RESIGNATION() {
 }
 
 void list::DELETE(std::string name, int age) {
-    isDeleted=false;
+    isDeleted = false;
     if (head.next == nullptr) {
         std::cout << "ERROR\n";
     } else {
         person *p = &head;
 
         while (p->next != nullptr) {
-                if ((p->next)->name == name && (p->next )->age== age) {
-                    person *buffor = p->next;
-                    p->next = p->next->next;
-                    delete buffor;
-                    isDeleted=true;
-                    elements--;
-                }else {
-                    p = p->next;
-                }
+            if ((p->next)->name == name && (p->next)->age == age) {
+                person *buffor = p->next;
+                p->next = p->next->next;
+                delete buffor;
+                isDeleted = true;
+                elements--;
+            } else {
+                p = p->next;
+            }
         }
-        if (p->next == nullptr && isDeleted==false) {
+        if (p->next == nullptr && isDeleted == false) {
             std::cout << "ERROR\n";
         }
     }
@@ -192,55 +197,59 @@ void list::LACK(int id) {
         }
     }
 }
+
 void list::CLEAN() {
     while (head.next != nullptr) {
         person *old = head.next;
         head.next = old->next;
         delete old;
     }
-    elements=0;
+    elements = 0;
 }
+
 int main() {
-    int z, age, id, number;
+    int z, age, id, number, n;
     std::string command, name;
     std::cin >> z;
     while (z--) {
         list lista;
         elements = 0;
-
-        std::cin >> command;
-        if (command == "NEW") {
-            std::cin >> name >> age >> id;
-            lista.NEW(name, age, id);
-        }
-        if (command == "INSERT") {
-            std::cin >> name >> age >> number >> id;
-            lista.INSERT(name, age, number, id);
-        }
-        if (command == "BUYING") {
-            lista.BUYING();
-        }
-        if (command == "RESIGNATION") {
-            lista.RESIGNATION();
-        }
-        if (command == "DELETE") {
-            std::cin>>name>>age;
-            lista.DELETE(name, age);
-        }
-        if (command == "PRINT") { lista.PRINT(); }
-        if (command == "REVERSE") {
-            lista.REVERSE();
-        }
-        if (command == "CHANGE") {
-            std::cin>>age;
-            lista.CHANGE(age);
-        }
-        if (command == "LACK") {
-            std::cin>>id;
-            lista.LACK(int id);
-        }
-        if (command == "CLEAN") {
-            lista.CLEAN();
+        std::cin >> n >> w;
+        while (n--) {
+            std::cin >> command;
+            if (command == "NEW") {
+                std::cin >> name >> age >> id;
+                lista.NEW(name, age, id);
+            }
+            if (command == "INSERT") {
+                std::cin >> name >> age >> number >> id;
+                lista.INSERT(name, age, number, id);
+            }
+            if (command == "BUYING") {
+                lista.BUYING();
+            }
+            if (command == "RESIGNATION") {
+                lista.RESIGNATION();
+            }
+            if (command == "DELETE") {
+                std::cin >> name >> age;
+                lista.DELETE(name, age);
+            }
+            if (command == "PRINT") { lista.PRINT(); }
+            if (command == "REVERSE") {
+                lista.REVERSE();
+            }
+            if (command == "CHANGE") {
+                std::cin >> age;
+                lista.CHANGE(age);
+            }
+            if (command == "LACK") {
+                std::cin >> id;
+                lista.LACK(id);
+            }
+            if (command == "CLEAN") {
+                lista.CLEAN();
+            }
         }
     }
     return 0;
