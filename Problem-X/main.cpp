@@ -1,6 +1,6 @@
-#include <algorithm>
 #include <iostream>
 #include <string>
+int w, elements;
 
 class person {
     friend class list;
@@ -28,10 +28,14 @@ public:
         }
     }
 
-    void print();
+    void PRINT();
+
+    void NEW(std::string name, int age, int id);
+
+    void INSERT(std::string name, int age, int number, int id);
 };
 
-void list::print() {
+void list::PRINT() {
     if (head.next == nullptr) {
         std::cout << "EMPTY\n";
     } else {
@@ -43,25 +47,56 @@ void list::print() {
     }
 }
 
+void list::NEW(std::string name, int age, int id) {
+    if (age >= w) {
+        person *node = new person(name, age, id);
+        node->next = head.next;
+        head.next = node;
+    } else {
+        person *p = &head;
+        while (p->next != nullptr) {
+            p = p->next;
+        }
+        person *node = new person(name, age, id);
+        p->next = node;
+    }
+}
+
 
 int main() {
-    int z;
-    std::string command;
+    int z, age, id, number;
+    std::string command, name;
     std::cin >> z;
     while (z--) {
         list lista;
-        std::cin >> command;
-        if (command == "NEW") {}
-        if (command == "INSERT") {}
-        if (command == "BUYING") {}
-        if (command == "RESIGNATION") {}
-        if (command == "DELETE") {}
-        if (command == "PRINT") { lista.print(); }
-        if (command == "REVERSE") { }
-        if (command == "CHANGE") {}
-        if (command == "LACK") {}
-        if (command == "CLEAN") {}
 
+
+        std::cin >> command;
+        if (command == "NEW") {
+            std::cin >> name >> age >> id;
+            lista.NEW(name, age, id);
+            elements++;
+        }
+        if (command == "INSERT") {
+            std::cin >> name >> age >> number >> id;
+            lista.INSERT(name, age, number, id);
+            elements++;
+        }
+        if (command == "BUYING") {
+        }
+        if (command == "RESIGNATION") {
+        }
+        if (command == "DELETE") {
+        }
+        if (command == "PRINT") { lista.PRINT(); }
+        if (command == "REVERSE") {
+        }
+        if (command == "CHANGE") {
+        }
+        if (command == "LACK") {
+        }
+        if (command == "CLEAN") {
+        }
     }
     return 0;
 }
