@@ -145,10 +145,17 @@ void list::DELETE(std::string name, int age) {
 
 void list::REVERSE() {
     if (head.next == nullptr) {
-        std::cout<<"EMPTY\n";
-    }else {
-        
+        std::cout << "EMPTY\n";
+        return;
     }
+    person *reversed = nullptr;
+    while (head.next != nullptr) {
+        person *p = head.next;
+        head.next = p->next;
+        p->next = reversed;
+        reversed = p;
+    }
+    head.next = reversed;
 }
 int main() {
     int z, age, id, number;
@@ -179,6 +186,7 @@ int main() {
         }
         if (command == "PRINT") { lista.PRINT(); }
         if (command == "REVERSE") {
+            lista.REVERSE();
         }
         if (command == "CHANGE") {
         }
