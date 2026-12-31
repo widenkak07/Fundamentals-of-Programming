@@ -60,8 +60,24 @@ void list::NEW(std::string name, int age, int id) {
         person *node = new person(name, age, id);
         p->next = node;
     }
+    elements++;
 }
 
+void list::INSERT(std::string name, int age, int number, int id) {
+    if (number > elements + 1||number<1) {
+        std::cout << "ERROR\n";
+    } else {
+        person *node = new person(name, age, id);
+        person *p = &head;
+        for (int i = 1; i < number; i++) {
+            p = p->next;
+        }
+
+        node->next=p->next;
+        p->next=node;
+        elements++;
+    }
+}
 
 int main() {
     int z, age, id, number;
@@ -75,12 +91,11 @@ int main() {
         if (command == "NEW") {
             std::cin >> name >> age >> id;
             lista.NEW(name, age, id);
-            elements++;
+
         }
         if (command == "INSERT") {
             std::cin >> name >> age >> number >> id;
             lista.INSERT(name, age, number, id);
-            elements++;
         }
         if (command == "BUYING") {
         }
