@@ -21,11 +21,7 @@ public:
     }
 
     ~list() {
-        while (head.next != nullptr) {
-            person *old = head.next;
-            head.next = old->next;
-            delete old;
-        }
+        CLEAN();
     }
 
     void PRINT();
@@ -197,7 +193,12 @@ void list::LACK(int id) {
     }
 }
 void list::CLEAN() {
-    delete lista;
+    while (head.next != nullptr) {
+        person *old = head.next;
+        head.next = old->next;
+        delete old;
+    }
+    elements=0;
 }
 int main() {
     int z, age, id, number;
@@ -239,7 +240,7 @@ int main() {
             lista.LACK(int id);
         }
         if (command == "CLEAN") {
-            delete lista::CLEAN();
+            lista.CLEAN();
         }
     }
     return 0;
