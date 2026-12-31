@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 int w, elements;
-
+bool isDeleted;
 class person {
     friend class list;
     std::string name;
@@ -37,6 +37,9 @@ public:
     void BUYING();
 
     void RESIGNATION();
+
+    void DELETE(std::string name, int age);
+    void REVERSE();
 };
 
 void list::PRINT() {
@@ -116,6 +119,37 @@ void list::RESIGNATION() {
     }
 }
 
+void list::DELETE(std::string name, int age) {
+    isDeleted=false;
+    if (head.next == nullptr) {
+        std::cout << "ERROR\n";
+    } else {
+        person *p = &head;
+
+        while (p->next != nullptr) {
+                if ((p->next)->name == name && (p->next )->age== age) {
+                    person *buffor = p->next;
+                    p->next = p->next->next;
+                    delete buffor;
+                    isDeleted=true;
+                    elements--;
+                }else {
+                    p = p->next;
+                }
+        }
+        if (p->next == nullptr && isDeleted==false) {
+            std::cout << "ERROR\n";
+        }
+    }
+}
+
+void list::REVERSE() {
+    if (head.next == nullptr) {
+        std::cout<<"EMPTY\n";
+    }else {
+        
+    }
+}
 int main() {
     int z, age, id, number;
     std::string command, name;
@@ -140,6 +174,8 @@ int main() {
             lista.RESIGNATION();
         }
         if (command == "DELETE") {
+            std::cin>>name>>age;
+            lista.DELETE(name, age);
         }
         if (command == "PRINT") { lista.PRINT(); }
         if (command == "REVERSE") {
