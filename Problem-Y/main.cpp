@@ -12,6 +12,8 @@ class doubleList {
     Node *head;
     Node *tail;
 
+    Node *putBefore(Node *next, int deg, long long value);
+
 public:
     doubleList() {
         head = nullptr;
@@ -20,9 +22,9 @@ public:
 
     ~doubleList() {
         while (head != nullptr) {
-            Node *bufor = head;
+            Node *buffor = head;
             head = head->next;
-            delete bufor;
+            delete buffor;
         }
     }
 
@@ -45,23 +47,23 @@ public:
 
 void doubleList::min() {
     if (head == nullptr) {
-        std::cout << "ERROR";
+        std::cout << "ERROR\n";
     } else {
-        std::cout << head->value;
+        std::cout << head->value<<"\n";
     }
 }
 
 void doubleList::max() {
     if (head == nullptr) {
-        std::cout << "ERROR";
+        std::cout << "ERROR\n";
     } else {
-        std::cout << tail->value;
+        std::cout << tail->value<<"\n";
     }
 }
 
 void doubleList::clean() {
     if (head == nullptr) {
-        std::cout << "EMPTY";
+        std::cout << "EMPTY\n";
     } else {
         while (head != nullptr) {
             Node *bufor = head;
@@ -69,7 +71,7 @@ void doubleList::clean() {
             delete bufor;
         }
         tail = nullptr;
-        std::cout << "CLEAN OK";
+        std::cout << "CLEAN OK\n";
     }
 }
 
@@ -149,30 +151,25 @@ void doubleList::derivative() {
     }
 }
 
-void doubleList::addMono(int deg, long long value) {
-    if (value == 0) {
-        return;
-    }
-    Node *next = head;
-    while (next != nullptr && next->deg < deg) {
-        next = next->next;
-    }
+doubleList::Node *doubleList::putBefore(Node *next, int deg, long long value) {
     if (next != nullptr && next->deg == deg) {
         next->value += value;
-        if (next->value == 0) {
-            if (next->prev == nullptr) {
-                head = next->next;
-            } else {
-                next->prev->next = next->next;
-            }
-            if (next->next == nullptr) {
-                tail = next->prev;
-            } else {
-                next->next->prev = next->prev;
-            }
-            delete next;
+        if (next->value != 0) {
+            return next;
         }
-        return;
+        Node *after = next->next;
+        if (next->prev == nullptr) {
+            head = after;
+        } else {
+            next->prev->next = after;
+        }
+        if (after == nullptr) {
+            tail = next->prev;
+        } else {
+            after->prev = next->prev;
+        }
+        delete next;
+        return after;
     }
     Node *prev = tail;
     if (next != nullptr) {
@@ -189,12 +186,31 @@ void doubleList::addMono(int deg, long long value) {
     } else {
         next->prev = node;
     }
+    return next;
 }
 
-void doubleList::add(const doubleList &other){
-    Node *buffor=other.head;
+void doubleList::addMono(int deg, long long value) {
+    if (value == 0) {
+        return;
+    }
+    Node *next = head;
+    if (tail != nullptr && deg > tail->deg) {
+        next = nullptr;
+    }
+    while (next != nullptr && next->deg < deg) {
+        next = next->next;
+    }
+    putBefore(next, deg, value);
+}
+
+void doubleList::add(const doubleList &other) {
+    Node *next = head;
+    Node *buffor = other.head;
     while (buffor != nullptr) {
-        addMono(buffor->deg, buffor->value);
+        while (next != nullptr && next->deg < buffor->deg) {
+            next = next->next;
+        }
+        next = putBefore(next, buffor->deg, buffor->value);
         buffor = buffor->next;
     }
 }
@@ -231,6 +247,7 @@ int main() {
                 char otherId;
                 std::cin >> otherId;
                 current.add(polynomials[otherId - 'A']);
+                std::cout << "ADD OK\n";
             } else if (command == "MIN") {
                 current.min();
             } else if (command == "MAX") {
