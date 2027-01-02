@@ -191,8 +191,43 @@ void doubleList::addMono(int deg, long long value) {
 }
 
 int main() {
+    std::ios_base::sync_with_stdio(false);
+    std::cin.tie(nullptr);
+
     int z;
+    std::cin >> z;
     while (z--) {
+        doubleList polynomials[26];
+        int n;
+        std::cin >> n;
+        while (n--) {
+            std::string command;
+            char id;
+            std::cin >> command >> id;
+            doubleList &current = polynomials[id - 'A'];
+            if (command == "PRINT_ASC") {
+                current.printAsc();
+            } else if (command == "PRINT_DESC") {
+                current.printDesc();
+            } else if (command == "DERIVATIVE") {
+                current.derivative();
+            } else if (command == "ADD_MONO") {
+                int deg;
+                long long value;
+                std::cin >> deg >> value;
+                current.addMono(deg, value);
+            } else if (command == "ADD") {
+                char otherId;
+                std::cin >> otherId;
+                current.add(polynomials[otherId - 'A']);
+            } else if (command == "MIN") {
+                current.min();
+            } else if (command == "MAX") {
+                current.max();
+            } else if (command == "CLEAN") {
+                current.clean();
+            }
+        }
     }
     return 0;
 }
