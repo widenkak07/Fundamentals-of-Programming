@@ -34,6 +34,10 @@ public:
 
     void printAsc();
     void printDesc();
+
+    void derivative();
+
+    void addMono(int deg, long long value);
 };
 
 void doubleList::min() {
@@ -143,7 +147,48 @@ void doubleList::derivative() {
 
     }
 
-
+void doubleList::addMono(int deg, long long value) {
+    std::cout << "ADD OK\n";
+    if (value == 0) {
+        return;
+    }
+    Node *next = head;
+    while (next != nullptr && next->deg < deg) {
+        next = next->next;
+    }
+    if (next != nullptr && next->deg == deg) {
+        next->value += value;
+        if (next->value == 0) {
+            if (next->prev == nullptr) {
+                head = next->next;
+            } else {
+                next->prev->next = next->next;
+            }
+            if (next->next == nullptr) {
+                tail = next->prev;
+            } else {
+                next->next->prev = next->prev;
+            }
+            delete next;
+        }
+        return;
+    }
+    Node *prev = tail;
+    if (next != nullptr) {
+        prev = next->prev;
+    }
+    Node *node = new Node{deg, value, next, prev};
+    if (prev == nullptr) {
+        head = node;
+    } else {
+        prev->next = node;
+    }
+    if (next == nullptr) {
+        tail = node;
+    } else {
+        next->prev = node;
+    }
+}
 
 int main() {
     int z;
