@@ -1,5 +1,6 @@
 #include <assert.h>
 #include <iostream>
+#include <sstream>
 #include <string>
 
 using namespace std;
@@ -8,115 +9,196 @@ using namespace std;
 #include "main.cpp"
 #undef main
 
+ostringstream output;
+
+string printed() {
+    string text = output.str();
+    output.str("");
+    return text;
+}
+
 void testEmpty() {
     doubleList a;
-    assert(a.printAsc() == "EMPTY");
-    assert(a.printDesc() == "EMPTY");
-    assert(a.min() == "ERROR");
-    assert(a.max() == "ERROR");
-    assert(a.clean() == "EMPTY");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
+    a.printDesc();
+    assert(printed() == "EMPTY\n");
+    a.min();
+    assert(printed() == "ERROR\n");
+    a.max();
+    assert(printed() == "ERROR\n");
+    a.clean();
+    assert(printed() == "EMPTY\n");
 }
 
 void testAddMono() {
     doubleList a;
-    assert(a.addMono(2, 0) == "ADD OK");
-    assert(a.printAsc() == "EMPTY");
-    assert(a.addMono(2, 5) == "ADD OK");
-    assert(a.printAsc() == "5x^2");
+    a.addMono(2, 0);
+    assert(printed() == "ADD OK\n");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
+    a.addMono(2, 5);
+    assert(printed() == "ADD OK\n");
+    a.printAsc();
+    assert(printed() == "5x^2\n");
     a.addMono(2, 3);
-    assert(a.printAsc() == "8x^2");
+    printed();
+    a.printAsc();
+    assert(printed() == "8x^2\n");
     a.addMono(0, -7);
-    assert(a.printAsc() == "-7+8x^2");
+    printed();
+    a.printAsc();
+    assert(printed() == "-7+8x^2\n");
     a.addMono(5, 1);
-    assert(a.printAsc() == "-7+8x^2+x^5");
+    printed();
+    a.printAsc();
+    assert(printed() == "-7+8x^2+x^5\n");
     a.addMono(3, -1);
-    assert(a.printAsc() == "-7+8x^2-x^3+x^5");
+    printed();
+    a.printAsc();
+    assert(printed() == "-7+8x^2-x^3+x^5\n");
     a.addMono(2, -8);
-    assert(a.printAsc() == "-7-x^3+x^5");
+    printed();
+    a.printAsc();
+    assert(printed() == "-7-x^3+x^5\n");
     a.addMono(0, 7);
-    assert(a.printAsc() == "-x^3+x^5");
+    printed();
+    a.printAsc();
+    assert(printed() == "-x^3+x^5\n");
     a.addMono(5, -1);
-    assert(a.printAsc() == "-x^3");
+    printed();
+    a.printAsc();
+    assert(printed() == "-x^3\n");
     a.addMono(3, 1);
-    assert(a.printAsc() == "EMPTY");
+    printed();
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
 }
 
 void testPrintAsc() {
     doubleList a;
     a.addMono(0, 1);
-    assert(a.printAsc() == "1");
+    printed();
+    a.printAsc();
+    assert(printed() == "1\n");
     a.addMono(0, -2);
-    assert(a.printAsc() == "-1");
+    printed();
+    a.printAsc();
+    assert(printed() == "-1\n");
     a.addMono(1, 1);
-    assert(a.printAsc() == "-1+x");
+    printed();
+    a.printAsc();
+    assert(printed() == "-1+x\n");
     a.addMono(1, -2);
-    assert(a.printAsc() == "-1-x");
+    printed();
+    a.printAsc();
+    assert(printed() == "-1-x\n");
     a.addMono(15000, 1000);
-    assert(a.printAsc() == "-1-x+1000x^15000");
+    printed();
+    a.printAsc();
+    assert(printed() == "-1-x+1000x^15000\n");
 }
 
 void testPrintDesc() {
     doubleList a;
     a.addMono(5, 2);
+    printed();
     a.addMono(0, -7);
+    printed();
     a.addMono(3, 1);
-    assert(a.printDesc() == "2x^5+x^3-7");
+    printed();
+    a.printDesc();
+    assert(printed() == "2x^5+x^3-7\n");
 }
 
 void testMinMax() {
     doubleList a;
     a.addMono(7, 9);
-    assert(a.min() == "9");
-    assert(a.max() == "9");
+    printed();
+    a.min();
+    assert(printed() == "9\n");
+    a.max();
+    assert(printed() == "9\n");
     a.addMono(2, -4);
-    assert(a.min() == "-4");
-    assert(a.max() == "9");
+    printed();
+    a.min();
+    assert(printed() == "-4\n");
+    a.max();
+    assert(printed() == "9\n");
 }
 
 void testClean() {
     doubleList a;
     a.addMono(3, 2);
-    assert(a.clean() == "CLEAN OK");
-    assert(a.printAsc() == "EMPTY");
+    printed();
+    a.clean();
+    assert(printed() == "CLEAN OK\n");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
     a.addMono(1, 1);
-    assert(a.printAsc() == "x");
-    assert(a.printDesc() == "x");
+    printed();
+    a.printAsc();
+    assert(printed() == "x\n");
+    a.printDesc();
+    assert(printed() == "x\n");
 }
 
 void testDerivative() {
     doubleList a;
     a.derivative();
-    assert(a.printAsc() == "EMPTY");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
     a.addMono(0, 5);
+    printed();
     a.derivative();
-    assert(a.printAsc() == "EMPTY");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
     a.addMono(0, 7);
+    printed();
     a.addMono(1, 2);
+    printed();
     a.addMono(2, 3);
+    printed();
     a.derivative();
-    assert(a.printAsc() == "2+6x");
-    assert(a.printDesc() == "6x+2");
+    a.printAsc();
+    assert(printed() == "2+6x\n");
+    a.printDesc();
+    assert(printed() == "6x+2\n");
 }
 
 void testAdd() {
     doubleList a;
     doubleList b;
-    assert(a.add(b) == "ADD OK");
-    assert(a.printAsc() == "EMPTY");
+    a.add(b);
+    assert(printed() == "ADD OK\n");
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
     b.addMono(1, -1);
+    printed();
     b.addMono(3, 3);
+    printed();
     a.add(b);
-    assert(a.printAsc() == "-x+3x^3");
+    printed();
+    a.printAsc();
+    assert(printed() == "-x+3x^3\n");
     a.clean();
+    printed();
     a.addMono(1, 1);
+    printed();
     a.addMono(2, 2);
+    printed();
     a.add(b);
-    assert(a.printAsc() == "2x^2+3x^3");
-    assert(a.printDesc() == "3x^3+2x^2");
-    assert(b.printAsc() == "-x+3x^3");
+    printed();
+    a.printAsc();
+    assert(printed() == "2x^2+3x^3\n");
+    a.printDesc();
+    assert(printed() == "3x^3+2x^2\n");
+    b.printAsc();
+    assert(printed() == "-x+3x^3\n");
 }
 
 int main() {
+    streambuf* console = cout.rdbuf(output.rdbuf());
     testEmpty();
     testAddMono();
     testPrintAsc();
@@ -125,6 +207,7 @@ int main() {
     testClean();
     testDerivative();
     testAdd();
+    cout.rdbuf(console);
     cout << "OK\n";
     return 0;
 }
