@@ -297,6 +297,11 @@ int main() {
                 std::cin>>value;
                 current.multiConst(value);
                 std::cout << "MULTI OK\n";
+            }else if (command == "MULTI") {
+                char otherId;
+                std::cin >> otherId;
+                current.multi(polynomials[otherId - 'A']);
+                std::cout << "MULTI OK\n";
             }
         }
     }
