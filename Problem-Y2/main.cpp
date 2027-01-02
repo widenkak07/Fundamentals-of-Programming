@@ -44,6 +44,7 @@ public:
 
     void add(const doubleList &other);
     void multiConst(long long value);
+    void multi(const doubleList &other);
 };
 
 void doubleList::min() {
@@ -234,7 +235,25 @@ void doubleList::multiConst(long long value) {
         buffor=buffor->next;
     }
 }
-
+void doubleList::multi(const doubleList &other) {
+    doubleList result;
+    Node *first = head;
+    while (first != nullptr) {
+        Node *next = result.head;
+        Node *second = other.head;
+        while (second != nullptr) {
+            int deg = first->deg + second->deg;
+            while (next != nullptr && next->deg < deg) {
+                next = next->next;
+            }
+            next = result.putBefore(next, deg, first->value * second->value);
+            second = second->next;
+        }
+        first = first->next;
+    }
+    std::swap(head, result.head);
+    std::swap(tail, result.tail);
+}
 int main() {
     std::ios_base::sync_with_stdio(false);
     std::cin.tie(nullptr);
