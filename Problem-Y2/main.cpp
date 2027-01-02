@@ -196,11 +196,17 @@ void doubleList::addMono(int deg, long long value) {
         return;
     }
     Node *next = head;
-    if (tail != nullptr && deg > tail->deg) {
+    if (head != nullptr && deg - head->deg > tail->deg - deg) {
         next = nullptr;
-    }
-    while (next != nullptr && next->deg < deg) {
-        next = next->next;
+        Node *prev = tail;
+        while (prev != nullptr && prev->deg >= deg) {
+            next = prev;
+            prev = prev->prev;
+        }
+    } else {
+        while (next != nullptr && next->deg < deg) {
+            next = next->next;
+        }
     }
     putBefore(next, deg, value);
 }
@@ -236,24 +242,30 @@ void doubleList::multiConst(long long value) {
     }
 }
 void doubleList::multi(const doubleList &other) {
-    doubleList result;
+    if (head == nullptr || other.head == nullptr) {
+        multiConst(0);
+        return;
+    }
+    int size = tail->deg + other.tail->deg + 1;
+    long long *sum = new long long[size]();
     Node *first = head;
     while (first != nullptr) {
-        Node *next = result.head;
         Node *second = other.head;
         while (second != nullptr) {
-            int deg = first->deg + second->deg;
-            while (next != nullptr && next->deg < deg) {
-                next = next->next;
-            }
-            next = result.putBefore(next, deg, first->value * second->value);
+            sum[first->deg + second->deg] += first->value * second->value;
             second = second->next;
         }
         first = first->next;
     }
-    std::swap(head, result.head);
-    std::swap(tail, result.tail);
+    multiConst(0);
+    for (int deg = 0; deg < size; deg++) {
+        if (sum[deg] != 0) {
+            putBefore(nullptr, deg, sum[deg]);
+        }
+    }
+    delete[] sum;
 }
+
 int main() {
     std::ios_base::sync_with_stdio(false);
     std::cin.tie(nullptr);
