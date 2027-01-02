@@ -33,11 +33,14 @@ public:
     void clean();
 
     void printAsc();
+
     void printDesc();
 
     void derivative();
 
     void addMono(int deg, long long value);
+
+    void add(const doubleList &other);
 };
 
 void doubleList::min() {
@@ -96,59 +99,57 @@ void doubleList::printAsc() {
         std::cout << "\n";
     }
 }
+
 void doubleList::printDesc() {
-        Node *buffor = tail;
-        if (buffor == nullptr) {
-            std::cout << "EMPTY\n";
-        } else {
-            while (buffor != nullptr) {
-                if (buffor != tail && buffor->value > 0) {
-                    std::cout << "+";
-                }
-                if (buffor->value == 1 && buffor->deg > 0) {
-                } else if (buffor->value == -1 && buffor->deg > 0) {
-                    std::cout << "-";
-                } else {
-                    std::cout << buffor->value;
-                }
-                if (buffor->deg > 0) {
-                    std::cout << "x";
-                    if (buffor->deg > 1) {
-                        std::cout << "^" << buffor->deg;
-                    }
-                }
-                buffor = buffor->prev;
+    Node *buffor = tail;
+    if (buffor == nullptr) {
+        std::cout << "EMPTY\n";
+    } else {
+        while (buffor != nullptr) {
+            if (buffor != tail && buffor->value > 0) {
+                std::cout << "+";
             }
-            std::cout << "\n";
+            if (buffor->value == 1 && buffor->deg > 0) {
+            } else if (buffor->value == -1 && buffor->deg > 0) {
+                std::cout << "-";
+            } else {
+                std::cout << buffor->value;
+            }
+            if (buffor->deg > 0) {
+                std::cout << "x";
+                if (buffor->deg > 1) {
+                    std::cout << "^" << buffor->deg;
+                }
+            }
+            buffor = buffor->prev;
         }
+        std::cout << "\n";
     }
+}
 
 void doubleList::derivative() {
-    if (head==nullptr) {
+    if (head == nullptr) {
         return;
     }
-        if (head->deg==0) {
-            Node *buffor = head;
-            head = head->next;
-            delete buffor;
-            if (head == nullptr) {
-                tail = nullptr;
-            } else {
-                head->prev = nullptr;
-            }
-        }
+    if (head->deg == 0) {
         Node *buffor = head;
-        while (buffor != nullptr) {
-            buffor->value=buffor->value * buffor->deg;
-            buffor->deg=buffor->deg - 1;
-            buffor = buffor->next;
-
+        head = head->next;
+        delete buffor;
+        if (head == nullptr) {
+            tail = nullptr;
+        } else {
+            head->prev = nullptr;
         }
-
     }
+    Node *buffor = head;
+    while (buffor != nullptr) {
+        buffor->value = buffor->value * buffor->deg;
+        buffor->deg = buffor->deg - 1;
+        buffor = buffor->next;
+    }
+}
 
 void doubleList::addMono(int deg, long long value) {
-    std::cout << "ADD OK\n";
     if (value == 0) {
         return;
     }
@@ -190,6 +191,15 @@ void doubleList::addMono(int deg, long long value) {
     }
 }
 
+void doubleList::add(const doubleList &other){
+    Node *buffor=other.head;
+    while (buffor != nullptr) {
+        addMono(buffor->deg, buffor->value);
+        buffor = buffor->next;
+    }
+}
+
+
 int main() {
     std::ios_base::sync_with_stdio(false);
     std::cin.tie(nullptr);
@@ -216,6 +226,7 @@ int main() {
                 long long value;
                 std::cin >> deg >> value;
                 current.addMono(deg, value);
+                std::cout << "ADD OK\n";
             } else if (command == "ADD") {
                 char otherId;
                 std::cin >> otherId;
