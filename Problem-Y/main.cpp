@@ -33,6 +33,7 @@ public:
     void clean();
 
     void printAsc();
+    void printDesc();
 };
 
 void doubleList::min() {
@@ -66,32 +67,59 @@ void doubleList::clean() {
 }
 
 void doubleList::printAsc() {
-    Node *bufor = head;
-    if (bufor == nullptr) {
+    Node *buffor = head;
+    if (buffor == nullptr) {
         std::cout << "EMPTY\n";
     } else {
-        while (bufor != nullptr) {
-            if (bufor != head && bufor->value > 0) {
+        while (buffor != nullptr) {
+            if (buffor != head && buffor->value > 0) {
                 std::cout << "+";
             }
-            if (bufor->value == 1 && bufor->deg > 0) {
-            } else if (bufor->value == -1 && bufor->deg > 0) {
+            if (buffor->value == 1 && buffor->deg > 0) {
+            } else if (buffor->value == -1 && buffor->deg > 0) {
                 std::cout << "-";
             } else {
-                std::cout << bufor->value;
+                std::cout << buffor->value;
             }
-            if (bufor->deg > 0) {
+            if (buffor->deg > 0) {
                 std::cout << "x";
-                if (bufor->deg > 1) {
-                    std::cout << "^" << bufor->deg;
+                if (buffor->deg > 1) {
+                    std::cout << "^" << buffor->deg;
                 }
             }
-            bufor = bufor->next;
+            buffor = buffor->next;
         }
         std::cout << "\n";
     }
 }
+void doubleList::printDesc() {
+        Node *buffor = tail;
+        if (buffor == nullptr) {
+            std::cout << "EMPTY\n";
+        } else {
+            while (buffor != nullptr) {
+                if (buffor != tail && buffor->value > 0) {
+                    std::cout << "+";
+                }
+                if (buffor->value == 1 && buffor->deg > 0) {
+                } else if (buffor->value == -1 && buffor->deg > 0) {
+                    std::cout << "-";
+                } else {
+                    std::cout << buffor->value;
+                }
+                if (buffor->deg > 0) {
+                    std::cout << "x";
+                    if (buffor->deg > 1) {
+                        std::cout << "^" << buffor->deg;
+                    }
+                }
+                buffor = buffor->prev;
+            }
+            std::cout << "\n";
+        }
+    }
 
+}
 int main() {
     int z;
     while (z--) {
