@@ -164,6 +164,53 @@ void testAdd() {
     assert(printed() == "-x+3x^3\n");
 }
 
+void testMultiConst() {
+    doubleList a;
+    a.multiConst(5);
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
+    a.addMono(1, 2);
+    a.addMono(0, -1);
+    a.multiConst(-3);
+    a.printAsc();
+    assert(printed() == "3-6x\n");
+    a.multiConst(1000);
+    a.multiConst(1000);
+    a.multiConst(1000);
+    a.multiConst(1000);
+    a.printAsc();
+    assert(printed() == "3000000000000-6000000000000x\n");
+    a.multiConst(0);
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
+    a.addMono(1, 1);
+    a.printDesc();
+    assert(printed() == "x\n");
+}
+
+void testMulti() {
+    doubleList a;
+    doubleList b;
+    a.addMono(1, 1);
+    a.addMono(0, 1);
+    b.addMono(1, 1);
+    b.addMono(0, -1);
+    a.multi(b);
+    a.printAsc();
+    assert(printed() == "-1+x^2\n");
+    a.printDesc();
+    assert(printed() == "x^2-1\n");
+    b.printAsc();
+    assert(printed() == "-1+x\n");
+    doubleList empty;
+    a.multi(empty);
+    a.printAsc();
+    assert(printed() == "EMPTY\n");
+    empty.multi(b);
+    empty.printAsc();
+    assert(printed() == "EMPTY\n");
+}
+
 int main() {
     streambuf* console = cout.rdbuf(output.rdbuf());
     testEmpty();
@@ -174,6 +221,8 @@ int main() {
     testClean();
     testDerivative();
     testAdd();
+    testMultiConst();
+    testMulti();
     cout.rdbuf(console);
     cout << "OK\n";
     return 0;
