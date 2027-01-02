@@ -119,7 +119,32 @@ void doubleList::printDesc() {
         }
     }
 
-}
+void doubleList::derivative() {
+    if (head==nullptr) {
+        return;
+    }
+        if (head->deg==0) {
+            Node *buffor = head;
+            head = head->next;
+            delete buffor;
+            if (head == nullptr) {
+                tail = nullptr;
+            } else {
+                head->prev = nullptr;
+            }
+        }
+        Node *buffor = head;
+        while (buffor != nullptr) {
+            buffor->value=buffor->value * buffor->deg;
+            buffor->deg=buffor->deg - 1;
+            buffor = buffor->next;
+
+        }
+
+    }
+
+
+
 int main() {
     int z;
     while (z--) {
